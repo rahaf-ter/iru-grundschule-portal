@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karim & Leila – Ehrlichkeit</title>
+<style>
+:root{--bg:#fff4dc;--card:#ffffff;--ink:#2b2a33;--sun:#ffb703;--teal:#118a7e;--tealD:#0b5f57;--coral:#e4572e;--sky:#dff3ff;--line:#2b2a33;--ok:#d9f6e3;--no:#ffe3d6}
+@media (prefers-color-scheme:dark){:root{--bg:#1d2230;--card:#2a3042;--ink:#fff7e6;--sky:#26405a;--line:#fff7e6;--ok:#1f5a3c;--no:#6a3322;--tealD:#7fe0d2}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;font-size:22px;line-height:1.5;min-height:100vh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 0}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;max-width:880px;width:100%;margin:0 auto}
+h1{font-size:1.1rem;margin:0}
+.dots{display:flex;gap:8px}
+.dot{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);background:transparent}
+.dot.done{background:var(--sun)}.dot.now{background:var(--teal)}
+main{flex:1;width:100%;max-width:880px;margin:0 auto;padding:0 16px 24px}
+.card{background:var(--card);border:4px solid var(--line);border-radius:28px;box-shadow:8px 8px 0 var(--line);overflow:hidden}
+.art{background:var(--sky);border-bottom:4px solid var(--line);text-align:center;font-size:clamp(48px,13vw,92px);padding:18px 10px;letter-spacing:.08em}
+.body{padding:20px 22px 24px}
+h2{margin:0 0 8px;font-size:1.5rem;color:var(--coral)}
+p{margin:.4em 0 .9em}
+.bubble{background:var(--sun);color:#2b2a33;border:3px solid var(--line);border-radius:22px 22px 22px 4px;padding:10px 16px;display:inline-block;margin:4px 0 12px;font-weight:700}
+.arab{direction:rtl;font-family:"Amiri","Scheherazade New","Traditional Arabic",serif;font-size:1.9rem;line-height:1.9;text-align:center;background:var(--sky);border:3px dashed var(--line);border-radius:18px;padding:10px;margin:10px 0}
+.src{font-size:.7rem;opacity:.8}
+.btn{font:inherit;font-weight:700;min-height:64px;padding:12px 22px;border-radius:20px;border:4px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation;box-shadow:0 5px 0 var(--line);transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.btn:focus-visible{outline:5px solid var(--coral);outline-offset:3px}
+.btn.main{background:var(--teal);color:#fff}
+.btn.say{background:var(--sun);color:#2b2a33}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.opts{display:grid;gap:14px;margin:14px 0}
+.opt{text-align:left;width:100%}
+.opt.right{background:var(--ok)}.opt.wrong{background:var(--no)}
+.fb{min-height:1.5em;font-weight:700;border-radius:16px;padding:10px 14px;margin:8px 0}
+.fb.ok{background:var(--ok)}.fb.no{background:var(--no)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+.row .sp{flex:1}
+.ben{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:10px 0}
+.ben div{background:var(--sky);border:3px solid var(--line);border-radius:18px;padding:10px 12px;font-size:.9rem}
+.ben b{display:block;font-size:1.05rem}
+.rate{display:flex;gap:16px;justify-content:center;margin:12px 0}
+.rate .btn{font-size:3rem;padding:6px 18px;line-height:1.2}
+.rate .btn.sel{background:var(--sun)}
+textarea{width:100%;min-height:110px;font:inherit;font-size:1rem;padding:10px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink)}
+details{margin-top:18px;background:var(--sky);border:3px solid var(--line);border-radius:18px;padding:10px 14px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+footer{max-width:880px;margin:0 auto;padding:16px;font-size:.72rem;line-height:1.5;text-align:center;opacity:.9}
+.fall{position:fixed;top:-60px;font-size:2rem;pointer-events:none;z-index:50;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.7}}
+@media (prefers-reduced-motion:reduce){.fall{animation-duration:.01s}.btn{transition:none}}
+@media (max-width:520px){body{font-size:19px}.body{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌟 Karim &amp; Leila: Ehrlichkeit</h1>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+</header>
+<main id="app" aria-live="polite"></main>
+<footer>
+  🔒 <b>Datenschutz (DSGVO):</b> Keine Cookies, keine Datenspeicherung, 100&nbsp;% lokal – alles bleibt auf diesem Gerät.<br>
+  Lizenz: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" rel="license noopener" style="color:inherit">CC BY-NC-SA 4.0</a>
+  (Namensnennung – Nicht kommerziell – Weitergabe unter gleichen Bedingungen)
+</footer>
+
+<script>
+"use strict";
+/* ---------- Inhalte ---------- */
+var TEACHER_MAIL = "lehrkraefte@example.org"; /* <- hier eigene Adresse eintragen */
+
+var SCENES = [
+ {art:"🏠⚽🥛💥", title:"Der kaputte Becher",
+  text:"Karim spielt im Wohnzimmer mit dem Ball. Klirr! Mamas Lieblingsbecher liegt in Scherben. Karims Herz klopft ganz schnell. Da kommt Mama herein.",
+  say:"Karim, hast du den Becher kaputt gemacht?", who:"👩 Mama",
+  q:"Was sagt Karim?",
+  opts:["„Nein, das war die Katze!“","„Ja, das war ich. Aus Versehen. Es tut mir leid, Mama.“","Er sagt nichts und rennt weg."],
+  ok:1,
+  good:"Super! Mama lächelt: „Danke, dass du ehrlich bist.“ Karims Herz wird ganz ruhig.",
+  hint:"Überlege: Ist das die Wahrheit? Was hat Karim wirklich getan? Versuch es noch einmal!"},
+ {art:"🏫📚😟✏️", title:"Die vergessene Hausaufgabe",
+  text:"Am nächsten Tag in der Schule: Karim hat seine Hausaufgabe zu Hause vergessen. Leila sitzt neben ihm und flüstert: „Sag es einfach, wie es ist. Du schaffst das!“ Die Lehrerin kommt.",
+  say:"Karim, wo ist deine Hausaufgabe?", who:"👩‍🏫 Frau Becker",
+  q:"Was ist mutig und ehrlich?",
+  opts:["„Mein Hund hat sie gefressen.“","„Ich habe sie vergessen. Morgen bringe ich sie mit.“","„Ich habe keine Hausaufgabe aufgehabt.“"],
+  ok:1,
+  good:"Toll! Frau Becker nickt: „Das war mutig. Danke für die Wahrheit.“ Karim lernt: Nächstes Mal packe ich meine Tasche am Abend.",
+  hint:"Ein Ausrede-Satz ist keine Wahrheit. Was sagt die Wahrheit? Probier es noch einmal!"},
+ {art:"👧📖🕌✨", title:"Leila erklärt: Was sagt der Islam?",
+  text:"Leila erzählt Karim, was sie gelernt hat: Ehrlich sein heißt, die Wahrheit zu sagen – und auch ehrlich zu handeln. Allah sagt im Koran (Sure at-Tauba 9:119):",
+  arab:"﴿يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَكُونُوا مَعَ الصَّادِقِينَ﴾",
+  de:"„Ihr, die ihr glaubt, habt Ehrfurcht vor Allah und seid bei den Ehrlichen!“",
+  arab2:"«الصِّدْقُ طُمَأْنِينَةٌ وَالْكَذِبُ رِيبَةٌ»",
+  de2:"Der Prophet Muhammad ﷺ sagte (überliefert von at-Tirmidhi): „Ehrlichkeit ist Ruhe im Herzen, Lügen macht unruhig.“",
+  read:"Leila erzählt Karim, was sie gelernt hat: Ehrlich sein heißt, die Wahrheit zu sagen, und auch ehrlich zu handeln. Der Prophet Muhammad sagte: Ehrlichkeit ist Ruhe im Herzen, Lügen macht unruhig.",
+  q:"Was bedeutet der Satz vom Propheten?",
+  opts:["Wer ehrlich ist, hat Ruhe im Herzen.","Wer lügt, hat immer Spaß.","Wahrheit sagen ist schwer und bringt nur Streit."],
+  ok:0,
+  good:"Richtig! Ehrlichkeit macht das Herz leicht und ruhig. 💚",
+  hint:"Lies den Satz noch einmal: „Ehrlichkeit ist Ruhe im Herzen.“ Welche Antwort passt? Versuch es noch einmal!"},
+ {art:"💚🤝🌱💪", title:"Das bringt dir Ehrlichkeit",
+  text:"Karim hat gemerkt: Ehrlich sein fühlt sich gut an. Leila zeigt ihm vier Geschenke der Ehrlichkeit:",
+  extra:'<div class="ben"><div><b>😌 Ruhe</b>Du musst keine Angst haben, dass etwas herauskommt.</div><div><b>🤝 Vertrauen</b>Andere glauben dir – auch wenn dir mal ein Fehler passiert.</div><div><b>🌱 Lernen</b>Wer einen Fehler zugibt, kann es nächstes Mal besser machen.</div><div><b>💪 Mut</b>Die Wahrheit zu sagen macht dich stark und stolz.</div></div>',
+  read:"Karim hat gemerkt: Ehrlich sein fühlt sich gut an. Vier Geschenke der Ehrlichkeit: Ruhe, Vertrauen, Lernen und Mut.",
+  q:"Karim hat einen Fehler zugegeben. Was passiert?",
+  opts:["Er kann daraus lernen, und andere vertrauen ihm.","Er hat für immer Angst.","Niemand spricht mehr mit ihm."],
+  ok:0,
+  good:"Genau! Mit Ehrlichkeit wächst Vertrauen. Du hast alle vier Szenen geschafft! 🎉",
+  hint:"Denk an die vier Geschenke: Ruhe, Vertrauen, Lernen, Mut. Versuch es noch einmal!"}
+];
+
+/* ---------- Zustand ---------- */
+var i = 0, solved = [], rating = null;
+var app = document.getElementById("app");
+var $ = function(s){return document.querySelector(s)};
+
+/* ---------- Ton (Web Audio) ---------- */
+var AC = null;
+function tone(freqs, step, type, vol){
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended") AC.resume();
+    freqs.forEach(function(f,k){
+      var o=AC.createOscillator(), g=AC.createGain(), t=AC.currentTime+k*step;
+      o.type=type||"sine"; o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(vol||0.18,t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+step*1.6);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+step*1.7);
+    });
+  }catch(e){}
+}
+var cheer = function(){tone([523,659,784,1047],0.11,"triangle",0.2)};
+var oops  = function(){tone([330,294],0.18,"sine",0.12)};
+
+/* ---------- Konfetti ---------- */
+function confetti(){
+  var set=["⭐","🌟","✨","🎉","💚"];
+  for(var k=0;k<28;k++){
+    var s=document.createElement("span");
+    s.className="fall"; s.textContent=set[k%set.length];
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDelay=(Math.random()*.5)+"s";
+    s.style.fontSize=(1.4+Math.random()*1.6)+"rem";
+    document.body.appendChild(s);
+    setTimeout(function(n){n.remove()}.bind(null,s),2900);
+  }
+}
+
+/* ---------- Vorlesen (Web Speech API) ---------- */
+function stopSpeak(){ if("speechSynthesis" in window) speechSynthesis.cancel(); }
+function speak(txt){
+  if(!("speechSynthesis" in window)){ alert("Vorlesen wird auf diesem Gerät leider nicht unterstützt."); return; }
+  stopSpeak();
+  var u=new SpeechSynthesisUtterance(txt);
+  u.lang="de-DE"; u.rate=0.85; u.pitch=1.05;
+  var v=speechSynthesis.getVoices().filter(function(x){return /^de/i.test(x.lang)})[0];
+  if(v) u.voice=v;
+  speechSynthesis.speak(u);
+}
+if("speechSynthesis" in window) speechSynthesis.onvoiceschanged=function(){};
+
+/* ---------- Darstellung ---------- */
+function dots(){
+  $("#dots").innerHTML=SCENES.map(function(_,k){
+    return '<span class="dot '+(solved[k]?"done":(k===i?"now":""))+'"></span>';
+  }).join("")+'<span class="dot '+(i>=SCENES.length?"now":"")+'"></span>';
+}
+function render(){
+  stopSpeak(); dots(); window.scrollTo(0,0);
+  if(i>=SCENES.length) return end();
+  var s=SCENES[i], h="";
+  h+='<section class="card"><div class="art" role="img" aria-label="Bild zur Szene">'+s.art+'</div><div class="body">';
+  h+='<h2>Szene '+(i+1)+' von '+SCENES.length+': '+s.title+'</h2><p>'+s.text+'</p>';
+  if(s.say) h+='<div class="bubble">'+s.who+': „'+s.say+'“</div>';
+  if(s.arab){
+    h+='<div class="arab" lang="ar">'+s.arab+'</div><p>'+s.de+'</p>';
+    h+='<div class="arab" lang="ar">'+s.arab2+'</div><p>'+s.de2+'</p>';
+  }
+  if(s.extra) h+=s.extra;
+  h+='<div class="row"><button class="btn say" id="say">🔊 Vorlesen</button><button class="btn" id="stop">⏹ Stopp</button></div>';
+  h+='<h2 style="margin-top:22px">❓ '+s.q+'</h2><div class="opts">';
+  s.opts.forEach(function(o,k){h+='<button class="btn opt" data-k="'+k+'">'+o+'</button>'});
+  h+='</div><div class="fb" id="fb"></div>';
+  h+='<div class="row">'+(i>0?'<button class="btn" id="back">⬅ Zurück</button>':'')+'<span class="sp"></span><button class="btn main" id="next" '+(solved[i]?'':'disabled')+'>'+(i===SCENES.length-1?'Fertig 🏁':'Weiter ➡')+'</button></div>';
+  h+='</div></section>';
+  app.innerHTML=h;
+
+  $("#say").onclick=function(){speak(s.read||(s.title+". "+s.text+(s.say?" "+s.who.replace(/^\S+\s/,"")+" fragt: "+s.say:"")+" "+s.q+" "+s.opts.join(". ")))};
+  $("#stop").onclick=stopSpeak;
+  if($("#back")) $("#back").onclick=function(){i--;render()};
+  $("#next").onclick=function(){i++;render()};
+  var btns=[].slice.call(document.querySelectorAll(".opt"));
+  if(solved[i]) mark(btns,s,true);
+  btns.forEach(function(b){
+    b.onclick=function(){
+      if(solved[i]) return;
+      var k=+b.dataset.k, fb=$("#fb");
+      if(k===s.ok){
+        solved[i]=true; b.classList.add("right");
+        fb.className="fb ok"; fb.textContent="⭐ "+s.good;
+        $("#next").disabled=false; cheer(); confetti();
+        btns.forEach(function(x){x.disabled=true});
+      }else{
+        b.classList.add("wrong"); fb.className="fb no";
+        fb.textContent="💡 Fast! "+s.hint; oops();
+      }
+    };
+  });
+}
+function mark(btns,s){
+  btns.forEach(function(b){b.disabled=true; if(+b.dataset.k===s.ok) b.classList.add("right")});
+  var fb=$("#fb"); fb.className="fb ok"; fb.textContent="⭐ "+s.good;
+}
+function end(){
+  var h='<section class="card"><div class="art">🏆😊🌟👧👦</div><div class="body">';
+  h+='<h2>Geschafft, Karim und Leila sind stolz auf dich!</h2>';
+  h+='<p>Du hast gelernt: Die Wahrheit sagen und Fehler zugeben macht das Herz ruhig. Das ist mutig und schön. 💚</p>';
+  h+='<h2 style="color:var(--teal)">Wie hat dir die Geschichte gefallen?</h2>';
+  h+='<div class="rate" role="group" aria-label="Bewertung"><button class="btn" data-r="gut" aria-label="Gut">😃</button><button class="btn" data-r="ok" aria-label="Geht so">😐</button><button class="btn" data-r="nicht" aria-label="Nicht so gut">🙁</button></div>';
+  h+='<div class="fb" id="thx"></div>';
+  h+='<div class="row"><button class="btn say" id="say">🔊 Vorlesen</button><button class="btn" id="stop">⏹ Stopp</button><span class="sp"></span><button class="btn main" id="again">🔁 Nochmal</button></div>';
+  h+='<details><summary>👩‍🏫 Lehrkräfte-Feedback</summary><p style="font-size:.9rem">Ihre Rückmeldung öffnet Ihr E-Mail-Programm. Es werden keine Daten von dieser Seite gesendet oder gespeichert.</p>';
+  h+='<label for="fbt" style="font-size:.9rem">Ihre Anmerkungen:</label><textarea id="fbt" placeholder="Was hat gut funktioniert? Was können wir verbessern?"></textarea>';
+  h+='<div class="row"><button class="btn main" id="mail">✉️ Per E-Mail senden</button></div></details>';
+  h+='</div></section>';
+  app.innerHTML=h; confetti(); cheer();
+  var msg={gut:"Wie schön, danke! Ehrlich sein macht Freude. 😃💚",ok:"Danke für deine ehrliche Antwort! Das ist genau richtig. 😊",nicht:"Danke, dass du ehrlich bist! Das hilft uns, es besser zu machen. 💚"};
+  [].forEach.call(document.querySelectorAll("[data-r]"),function(b){
+    b.onclick=function(){
+      rating=b.dataset.r;
+      [].forEach.call(document.querySelectorAll("[data-r]"),function(x){x.classList.remove("sel")});
+      b.classList.add("sel");
+      var t=$("#thx"); t.className="fb ok"; t.textContent=msg[rating]; tone([660,880],0.12,"triangle",0.15);
+    };
+  });
+  $("#say").onclick=function(){speak("Geschafft! Du hast gelernt: Die Wahrheit sagen und Fehler zugeben macht das Herz ruhig. Wie hat dir die Geschichte gefallen?")};
+  $("#stop").onclick=stopSpeak;
+  $("#again").onclick=function(){i=0;solved=[];rating=null;render()};
+  $("#mail").onclick=function(){
+    var body=$("#fbt").value||"";
+    location.href="mailto:"+TEACHER_MAIL+"?subject="+encodeURIComponent("Feedback: Lektion Ehrlichkeit (Karim & Leila)")+"&body="+encodeURIComponent(body);
+  };
+}
+render();
+</script>
+</body>
+</html>
